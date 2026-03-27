@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="ko" class="theme-light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 서울숲 국제정원박람회 — 회복의 순환</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script>Chart.defaults.animation = false;</script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { interpolate-size: allow-keywords; }
+
+    html.theme-light {
+      --bg: #F5F7F2; --surface: #FFFFFF; --surface-hover: #EEF1E8;
+      --border: rgba(45,80,22,0.08);
+      --text: #1a2e0a; --text-secondary: #5a6e4a;
+      --accent: #2D6A1E; --accent-secondary: #4A8E3A;
+      --positive: #1B7A3D; --negative: #C73E3E; --warning: #B8860B;
+      --accent-light: #E8F0E4; --accent-bg: rgba(45,106,30,0.06);
+      --hero-gradient: linear-gradient(135deg, #2D6A1E 0%, #1B4A12 40%, #0D3008 100%);
+    }
+    html.theme-dark {
+      --bg: #0A0F08; --surface: #141A10; --surface-hover: #1C2418;
+      --border: rgba(255,255,255,0.06);
+      --text: #E8EDDF; --text-secondary: #8A9878;
+      --accent: #5CB840; --accent-secondary: #7ACC62;
+      --positive: #3CC76A; --negative: #F45E5E; --warning: #E8B830;
+      --accent-light: #1A2A14; --accent-bg: rgba(92,184,64,0.08);
+      --hero-gradient: linear-gradient(135deg, #0D1A08 0%, #142210 40%, #1A3014 100%);
+    }
+
+    body {
+      font-family: 'Noto Sans KR', 'Inter', -apple-system, sans-serif;
+      background: var(--bg); color: var(--text);
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+      overflow: hidden; height: 100vh; width: 100vw;
+    }
+    h1,h2,h3,h4 { color: var(--text); letter-spacing: -0.03em; line-height: 1.15; text-wrap: balance; }
+    h1 { font-weight: 800; font-size: clamp(2.5rem, 5vw, 3.5rem); }
+    h2 { font-weight: 700; font-size: clamp(2rem, 4vw, 2.8rem); }
+    h3 { font-weight: 600; font-size: clamp(1.3rem, 2.5vw, 1.6rem); }
+    p,li,td,th,span,label { color: var(--text); font-weight: 400; }
+    .ts { color: var(--text-secondary); }
+    .accent { color: var(--accent); }
+    .bold { font-weight: 700; }
+    .small { font-size: 13px; }
+    .xs { font-size: 12px; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; transition: box-shadow 0.2s; }
+    .card:hover { box-shadow: 0 0 0 1px var(--border), 0 8px 20px rgba(0,0,0,0.06); }
+
+    @keyframes fadeInUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+    .animate { animation: fadeInUp 0.6s ease-out both; }
+    .animate.delay-1 { animation-delay: 0.1s; } .animate.delay-2 { animation-delay: 0.2s; }
+    .animate.delay-3 { animation-delay: 0.3s; } .animate.delay-4 { animation-delay: 0.4s; }
+    .animate.delay-5 { animation-delay: 0.5s; } .animate.delay-6 { animation-delay: 0.6s; }
+
+    .reveal { opacity:0; transform:translateY(24px); transition: opacity 0.6s, transform 0.6s; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none!important; transition:none!important; } .reveal { opacity:1; transform:none; } }
+    @media print {
+      body { background:white!important; color:black!important; overflow:visible; height:auto; }
+      .viz-menu,.slide-nav { display:none!important; }
+      .slide { page-break-after:always; height:auto!important; min-height:100vh; }
+      * { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    }
+    @page { margin: 0.5in; }
+
+    /* Menu */
+    .viz-menu { position:fixed; top:16px; right:16px; z-index:9999; }
+    .viz-menu-toggle { width:40px; height:40px; border-radius:10px; background:var(--surface); border:1px solid var(--border); color:var(--text); cursor:pointer; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(12px); opacity:0.5; transition:all 0.2s; }
+    .viz-menu-toggle:hover { background:var(--surface-hover); opacity:1; }
+    .viz-menu-dropdown { position:absolute; top:48px; right:0; min-width:180px; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:6px; opacity:0; visibility:hidden; transform:translateY(-8px); transition:all 0.2s; backdrop-filter:blur(16px); }
+    .viz-menu-dropdown.open { opacity:1; visibility:visible; transform:translateY(0); }
+    .viz-menu-dropdown button { width:100%; padding:9px 12px; border:none; border-radius:8px; background:transparent; color:var(--text); font-size:13px; font-family:inherit; cursor:pointer; text-align:left; display:flex; align-items:center; gap:8px; transition:background 0.15s; }
+    .viz-menu-dropdown button:hover { background:var(--surface-hover); }
+
+    /* Slides */
+    .slide { position:absolute; top:0; left:0; width:100%; height:100%; display:flex; flex-direction:column; opacity:0; transform:translateX(60px); transition: opacity 0.5s cubic-bezier(0.4,0,0.2,1), transform 0.5s cubic-bezier(0.4,0,0.2,1); pointer-events:none; overflow-y:auto; overflow-x:hidden; padding:48px 64px 80px; }
+    .slide.active { opacity:1; transform:translateX(0); pointer-events:auto; }
+    .slide.prev { opacity:0; transform:translateX(-60px); }
+
+    .slide-header { display:flex; align-items:center; gap:14px; margin-bottom:32px; flex-shrink:0; }
+    .slide-number { width:40px; height:40px; border-radius:50%; background:var(--accent); color:white; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:15px; flex-shrink:0; }
+    .slide-header-text h2 { margin-bottom:2px; }
+    .slide-header-text .subtitle { color:var(--text-secondary); font-size:14px; }
+    .slide-divider { width:100%; height:2px; flex-shrink:0; background:linear-gradient(90deg, var(--accent), var(--accent-secondary) 50%, transparent); margin-bottom:32px; border-radius:1px; }
+    .slide-body { flex:1; min-height:0; }
+
+    /* Hero */
+    .slide-hero { background:var(--hero-gradient); padding:0; display:flex; align-items:center; justify-content:center; text-align:center; position:relative; }
+    .slide-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 30% 50%, rgba(92,184,64,0.12) 0%, transparent 60%); }
+    .hero-content { position:relative; z-index:1; max-width:800px; padding:48px; }
+    .hero-badge { display:inline-block; padding:8px 20px; border-radius:24px; background:rgba(255,255,255,0.12); color:rgba(255,255,255,0.9); font-size:13px; font-weight:500; letter-spacing:0.04em; margin-bottom:36px; border:1px solid rgba(255,255,255,0.1); }
+    .hero-title { font-size:clamp(2.8rem,6vw,4.2rem); font-weight:800; color:#fff; margin-bottom:24px; line-height:1.1; }
+    .hero-subtitle { font-size:clamp(1rem,2vw,1.2rem); color:rgba(255,255,255,0.7); font-weight:400; line-height:1.7; max-width:650px; margin:0 auto; }
+
+    /* Grids */
+    .g2 { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+    .g3 { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .g4 { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+    .g5 { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; }
+
+    /* Components */
+    .tag { display:inline-block; padding:3px 10px; border-radius:6px; font-size:11px; font-weight:600; }
+    .tag-green { background:var(--accent-light); color:var(--accent); }
+    .tag-dark { background:var(--accent); color:white; }
+    .tag-warn { background:var(--warning); color:white; }
+
+    .stat-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px; text-align:center; }
+    .stat-value { font-size:2rem; font-weight:800; color:var(--accent); line-height:1.1; }
+    .stat-label { font-size:12px; color:var(--text-secondary); margin-top:4px; }
+
+    .callout { background:var(--accent-bg); border-left:3px solid var(--accent); border-radius:0 10px 10px 0; padding:18px 22px; margin-top:20px; }
+    .callout-title { color:var(--accent); font-weight:700; font-size:13px; margin-bottom:5px; letter-spacing:0.02em; }
+
+    .data-table { width:100%; border-collapse:collapse; font-size:13px; }
+    .data-table thead { background:var(--accent); color:white; }
+    .data-table th { padding:10px 14px; text-align:left; font-weight:600; font-size:12px; }
+    .data-table td { padding:10px 14px; border-bottom:1px solid var(--border); }
+    .data-table tbody tr:hover { background:var(--accent-bg); }
+
+    .icon-circle { width:36px; height:36px; border-radius:50%; background:var(--accent-light); display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+    .ib { display:flex; align-items:flex-start; gap:10px; margin-bottom:10px; }
+    .ib-icon { width:26px; height:26px; border-radius:6px; background:var(--accent-light); display:flex; align-items:center; justify-content:center; font-size:13px; flex-shrink:0; margin-top:2px; }
+
+    .conn-node { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 18px; text-align:center; font-size:13px; font-weight:600; }
+    .conn-node.hl { background:var(--accent); color:white; border-color:var(--accent); }
+    .conn-arrow { color:var(--accent); font-weight:700; }
+
+    .flow-step { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    .flow-time { font-size:12px; color:var(--accent); font-weight:700; }
+    .flow-title { font-size:15px; font-weight:700; margin:4px 0; }
+    .flow-desc { font-size:12px; color:var(--text-secondary); line-height:1.5; }
+
+    .chart-container { height:220px; padding:12px; border-radius:12px; background:var(--surface); border:1px solid var(--border); }
+
+    /* Nav */
+    .slide-nav { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:10px; z-index:9998; background:var(--surface); border:1px solid var(--border); border-radius:24px; padding:6px 16px; backdrop-filter:blur(12px); }
+    .slide-nav button { width:32px; height:32px; border-radius:8px; background:transparent; border:none; color:var(--text-secondary); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.15s; }
+    .slide-nav button:hover { background:var(--surface-hover); color:var(--text); }
+    .slide-counter { font-size:13px; color:var(--text-secondary); font-weight:500; min-width:48px; text-align:center; }
+    .progress-bar { position:fixed; top:0; left:0; height:3px; z-index:9997; background:linear-gradient(90deg, var(--accent), var(--accent-secondary)); transition:width 0.4s; border-radius:0 2px 2px 0; }
+
+    .data-source { display:inline-flex; align-items:center; gap:5px; padding:3px 8px; border-radius:5px; background:var(--accent-bg); font-size:10px; color:var(--text-secondary); margin-top:6px; }
+
+    /* Agenda card for Seoul city slide */
+    .agenda-card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:28px; position:relative; overflow:hidden; }
+    .agenda-card::before { content:''; position:absolute; top:0; left:0; width:4px; height:100%; background:var(--accent); }
+    .agenda-icon { font-size:28px; margin-bottom:10px; }
+    .agenda-title { font-size:17px; font-weight:700; margin-bottom:6px; }
+    .agenda-desc { font-size:13px; color:var(--text-secondary); line-height:1.6; }
+    .agenda-metric { margin-top:10px; font-size:12px; color:var(--accent); font-weight:600; }
+
+    /* Journey card */
+    .journey-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px; display:flex; align-items:center; gap:14px; }
+    .journey-icon { width:48px; height:48px; border-radius:50%; background:var(--accent-light); display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0; }
+    .journey-connector { text-align:center; padding:4px 0; color:var(--accent); font-size:13px; font-weight:500; }
+
+    /* Season */
+    .season-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+    .season-header { padding:14px 18px; font-weight:700; font-size:13px; }
+    .season-body { padding:14px 18px; font-size:12px; color:var(--text-secondary); line-height:1.6; }
+
+    /* Timeline */
+    .tl-item { display:flex; gap:14px; align-items:flex-start; }
+    .tl-week { width:40px; height:40px; border-radius:10px; background:var(--accent); color:white; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; flex-shrink:0; }
+    .tl-content { flex:1; padding-bottom:16px; }
+
+    /* Closing */
+    .slide-closing { background:var(--hero-gradient); display:flex; align-items:center; justify-content:center; text-align:center; padding:48px; position:relative; }
+    .slide-closing::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 50%, rgba(92,184,64,0.1) 0%, transparent 60%); }
+
+    @media (max-width:768px) { .slide { padding:28px 20px 80px; } .g2,.g3,.g4,.g5 { grid-template-columns:1fr; } }
+    @media (max-width:375px) { body { overflow-x:hidden; } .slide { padding:20px 14px 80px; } }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:10000;padding:8px 16px;background:var(--accent);color:white;text-decoration:none;border-radius:4px;" onfocus="this.style.cssText='position:fixed;left:16px;top:16px;z-index:10000;padding:8px 16px;background:var(--accent);color:white;text-decoration:none;border-radius:4px;'" onblur="this.style.cssText='position:absolute;left:-9999px;'">Skip to content</a>
+
+  <div class="viz-menu">
+    <button class="viz-menu-toggle" onclick="toggleMenu()" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg>
+    </button>
+    <div class="viz-menu-dropdown" id="vizMenuDropdown">
+      <button onclick="cycleTheme()"><span id="themeIcon">☀️</span><span id="themeLabel">Light</span></button>
+      <button onclick="downloadImage()"><span>📥</span><span>Download PNG</span></button>
+      <button onclick="window.print()"><span>🖨️</span><span>Print / PDF</span></button>
+    </div>
+  </div>
+
+  <div class="progress-bar" id="progressBar" style="width:7%;"></div>
+
+  <main id="main-content" role="main">
+    <div class="slides-container" id="slidesContainer">
+
+      <!-- ===== SLIDE 1: HERO ===== -->
+      <section class="slide slide-hero active" data-slide="0">
+        <div class="hero-content">
+          <div class="hero-badge animate">2026 서울숲 국제정원박람회 연계 프로그램 제안</div>
+          <h1 class="hero-title animate delay-1">정원에서 시작하는<br>회복의 순환</h1>
+          <p class="hero-subtitle animate delay-2">정원의 치유력과 자연 속 리커버리를 결합한 시민 건강 프로그램<br>러너부터 산책자까지, 모두를 위한 서울숲 정원 체험</p>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 2: WHY NOW ===== -->
+      <section class="slide" data-slide="1">
+        <div class="slide-header animate">
+          <div class="slide-number">01</div>
+          <div class="slide-header-text">
+            <h2>왜 지금, 정원인가</h2>
+            <div class="subtitle">정원박람회 × 시민건강 × 지역경제 — 세 가지 기회의 교차점</div>
+          </div>
+        </div>
+        <div class="slide-divider"></div>
+        <div class="slide-body">
+          <div class="g3 animate delay-1">
+            <div class="card">
+              <div class="icon-circle" style="margin-bottom:12px;">🌿</div>
+              <span class="tag tag-green">정원박람회 핵심 과제</span>
+              <h3 style="margin:8px 0 6px;">정원의 생활화·지속성</h3>
+              <p class="small ts">박람회 이후 프로그램 지속성 확보 필요. 시민이 정원을 '관람'이 아닌 '경험'하는 구조 전환. 관광·지역상권 연계 수요</p>
+            </div>
+            <div class="card">
+              <div class="icon-circle" style="margin-bottom:12px;">💚</div>
+              <span class="tag tag-green">시민 건강 트렌드</span>
+              <h3 style="margin:8px 0 6px;">리커버리 수요 급증</h3>
+              <p class="small ts">운동 인구 증가 → 리커버리 관심 확산. '정원 치유'는 운동인뿐 아니라 일반 시민 모두에게 적용. 자연 속 회복 프로그램 수요 증가</p>
+            </div>
+            <div class="card">
+              <div class="icon-circle" style="margin-bottom:12px;">🏛</div>
+              <span class="tag tag-green">서울시 어젠다</span>
+              <h3 style="margin:8px 0 6px;">공원 활성화·ESG</h3>
+              <p class="small ts">서울숲 방문객 체류시간 확대. 공원 활성화 + 시민 건강 + ESG + 지역경제 순환을 하나의 프로그램으로 충족</p>
+            </div>
+          </div>
+          <div class="callout animate delay-2">
+            <div class="callout-title">핵심 기회 — 정원이 중심, 움직임은 매개</div>
+            <p class="small">'정원박람회'를 단순 관람에서 <strong>정원 체험·치유·커뮤니티 플랫폼</strong>으로 확장. 러닝과 산책은 정원을 연결하는 이동 수단이며, 정원에서의 리커버리 경험이 프로그램의 핵심 가치. <strong>서울숲을 매일 찾고 싶은 공간</strong>으로 만드는 것이 목표</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 3: DATA ===== -->
+      <section class="slide" data-slide="2">
+        <div class="slide-header animate">
+          <div class="slide-number">02</div>
+          <div class="slide-header-text">
+            <h2>시장 데이터와 근거</h2>
+            <div class="subtitle">데이터로 증명하는 시장 기회 — 러닝·걷기·리커버리·정원치유</div>
+          </div>
+        </div>
+        <div class="slide-divider"></div>
+        <div class="slide-body">
+          <div class="g2 animate delay-1">
+            <div>
+              <h3 style="margin-bottom:14px;">운동·걷기 인구 추이</h3>
+              <div role="img" aria-label="운동 인구 추이 차트">
+                <div class="chart-container"><canvas id="chartPop"></canvas></div>
+              </div>
+              <div class="data-source">📊 문화체육관광부 국민생활체육조사 / 한국갤럽 2025</div>
+            </div>
+            <div>
+              <h3 style="margin-bottom:14px;">리커버리·정원치유 시장</h3>
+              <div role="img" aria-label="리커버리 시장 규모 차트">
+                <div class="chart-container"><canvas id="chartMkt"></canvas></div>
+              </div>
+              <div class="data-source">📊 글로벌 웰니스 인스티튜트 / 산림청 치유의 숲 보고서</div>
+            </div>
+          </div>
+          <div class="g4 animate delay-2" style="margin-top:20px;">
+            <div class="stat-card">
+              <div class="stat-value" style="font-size:1.6rem;">800만+</div>
+              <div class="stat-label">국내 러닝·조깅 인구</div>
+              <p class="xs ts" style="margin-top:6px; text-align:left;">문체부 '24 국민체육활동조사 기준 주 1회 이상 조깅·러닝 참여 인구. 2019년 380만 대비 2배 이상 성장</p>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" style="font-size:1.6rem;">1,800만</div>
+              <div class="stat-label">주 1회 이상 걷기 인구</div>
+              <p class="xs ts" style="margin-top:6px; text-align:left;">국민체력실태조사('24) 기준. 전체 성인의 약 42%가 건강 목적 걷기 실천. 코로나 이후 지속 증가세</p>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" style="font-size:1.6rem;">73%</div>
+              <div class="stat-label">운동 후 회복 관심도</div>
+              <p class="xs ts" style="margin-top:6px; text-align:left;">대한스포츠의학회·트렌비 공동 설문('24) MZ세대 운동 참여자 중 '리커버리 루틴 필요' 응답 비율</p>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" style="font-size:1.6rem;">2.1조</div>
+              <div class="stat-label">국내 웰니스 시장 규모</div>
+              <p class="xs ts" style="margin-top:6px; text-align:left;">한국보건산업진흥원 '25E 추정. 피트니스+명상+스파+자연치유 포함. 연평균 12% 성장률</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 4: CONCEPT ===== -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header animate">
+          <div class="slide-number">03</div>
+          <div class="slide-header-text">
+            <h2>프로그램 핵심 컨셉</h2>
+            <div class="subtitle">"정원이 치유하고, 걸음이 연결하고, 순환이 완성한다"</div>
+          </div>
+        </div>
+        <div class="slide-divider"></div>
+        <div class="slide-body">
+          <div class="g2 animate delay-1">
+            <div>
+              <div class="card" style="text-align:center; padding:28px;">
+                <h2 style="font-size:2rem; margin-bottom:10px;">회복의 순환</h2>
+                <p class="ts" style="margin-bottom:24px;">움직임 → 정원(자연) → 회복 → 다시 움직임</p>
+                <div style="display:flex; align-items:center; gap:8px; justify-content:center; flex-wrap:wrap;">
+                  <div class="conn-node">CARRY<br><span class="small ts">이동</span></div>
+                  <span class="conn-arrow">→</span>
+                  <div class="conn-node hl">NURTURE<br><span class="small" style="color:rgba(255,255,255,0.8);">정원 회복</span></div>
+                  <span class="conn-arrow">→</span>
+                  <div class="conn-node">CIRCULATE<br><span class="small ts">순환</span></div>
+                </div>
+              </div>
+              <div class="callout" style="margin-top:16px;">
+                <div class="callout-title">브랜드 스토리라인 — 정원·리커버리·순환</div>
+                <p class="small">서울숲의 <strong>자연과 정원</strong>이 도시인의 피로를 치유하고, 그 에너지가 다시 지역사회로 <strong>순환</strong>되는 구조. 정원은 단순한 경관이 아니라 <strong>능동적 리커버리 공간</strong>이 되며, 참여자는 걸음·스트레칭·명상을 통해 정원의 치유력을 온몸으로 경험</p>
+              </div>
+            </div>
+            <div>
+              <h3 style="margin-bottom:14px;">정원 중심의 3단계 흐름</h3>
+              <div class="card" style="margin-bottom:12px;">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <div class="icon-circle">🏛</div>
+                  <div>
+                    <div class="bold">CARRY — 정원으로의 여정</div>
+                    <div class="small ts">서울숲 내·외부 코스를 러닝/워킹/산책으로 이동</div>
+                    <div class="small ts">AR 정원 가이드 + QR 스탬프 수집</div>
+                  </div>
+                </div>
+              </div>
+              <div class="card" style="margin-bottom:12px; border-color:var(--accent); border-width:2px;">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <div class="icon-circle" style="background:var(--accent); color:white;">🌿</div>
+                  <div>
+                    <div class="bold accent">NURTURE — 정원에서 회복 (핵심)</div>
+                    <div class="small ts">회복정원 Zone 체험: 스트레칭·명상·식물 치유·사운드배스</div>
+                    <div class="small ts">박람회 기업정원 연계 코스 탐방</div>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <div class="icon-circle">🔄</div>
+                  <div>
+                    <div class="bold">CIRCULATE — 지역 순환</div>
+                    <div class="small ts">성수동 상권 바우처 활성화 + F&B + 커뮤니티 교류</div>
+                    <div class="small ts">지역경제 선순환 구조</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 5: EVERYONE ===== -->
+      <section class="slide" data-slide="4">
+        <div class="slide-header animate">
+          <div class="slide-number">04</div>
+          <div class="slide-header-text">
+            <h2>누구나 참여하는 정원 프로그램</h2>
+            <div class="subtitle">러너 전용이 아닌, 모든 시민이 즐기는 정원 체험 — 다양한 참여 방식</div>
+          </div>
+        </div>
+        <div class="slide-divider"></div>
+        <div class="slide-body">
+          <div class="g2 animate delay-1">
+            <div>
+              <h3 style="margin-bottom:14px;">참여자 유형별 코스</h3>
+              <div class="card" style="margin-bottom:10px;">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <div class="icon-circle">🚶</div>
+                  <div style="flex:1;"><div class="bold">산책 코스 (2.5km 걷기)</div><div class="small ts">정원 도슨트 투어 + 식물 해설 + QR 스탬프</div></div>
+                  <span class="tag tag-green">일반 시민</span>
+                </div>
+              </div>
+              <div class="card" style="margin-bottom:10px;">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <div class="icon-circle">🏃</div>
+                  <div style="flex:1;"><div class="bold">러닝 코스 (2.5km~5km)</div><div class="small ts">편도 또는 왕복 코스 + Impact Tracker</div></div>
+                  <span class="tag tag-green">러너</span>
+                </div>
+              </div>
+              <div class="card" style="margin-bottom:10px;">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <div class="icon-circle">🌿</div>
+                  <div style="flex:1;"><div class="bold">정원 리커버리 (정원 내)</div><div class="small ts">회복정원 Zone에서 스트레칭·사운드배스·그라운딩</div></div>
+                  <span class="tag tag-green">웰니스 관심층</span>
+                </div>
+              </div>
+              <div class="card">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <div class="icon-circle">👨‍👩‍👧</div>
+                  <div style="flex:1;"><div class="bold">가족 정원 체험 (키즈 프로그램)</div><div class="small ts">식물 심기 + 정원 탐험 + 리워드 게임</div></div>
+                  <span class="tag tag-green">가족 단위</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 style="margin-bottom:14px;">코스 인터랙션 요소</h3>
+              <div class="card" style="margin-bottom:14px;">
+                <div class="bold" style="margin-bottom:8px;">📱 QR 스탬프 + AR 정원 가이드</div>
+                <div class="ib"><div class="ib-icon">📍</div><div class="small">코스 포인트마다 QR 설치 → 스캔 시 해당 정원의 식물·역사 정보 제공</div></div>
+                <div class="ib"><div class="ib-icon">🎮</div><div class="small">게임 형태의 리워드: QR 수집 → 스탬프 완성 → 성수동 바우처 교환</div></div>
+                <div class="ib"><div class="ib-icon">📸</div><div class="small">AR 포토존: 정원 요소와 결합한 사진 촬영 (자연스러운 SNS 홍보)</div></div>
+              </div>
+              <div class="callout">
+                <div class="callout-title">코스 메이킹 경진대회</div>
+                <p class="small">참여자가 직접 나만의 정원 코스를 만들어 공유. 박람회 기간 중 <strong>최우수 코스 선정 → 정식 코스 등록</strong>. 시민 참여형 콘텐츠 생산 + UGC 마케팅 효과</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 6: DUAL TRACK ===== -->
+      <section class="slide" data-slide="5">
+        <div class="slide-header animate">
+          <div class="slide-number">05</div>
+          <div class="slide-header-text">
+            <h2>이원화 모델 (Dual-Track)</h2>
+            <div class="subtitle">정기 루틴의 지속성 + 대형 이벤트의 상징성을 동시에 잡는 구조</div>
+          </div>
+        </div>
+        <div class="slide-divider"></div>
+        <div class="slide-body">
+          <div class="g2 animate delay-1">
+            <!-- Track A -->
+            <div class="card" style="border-top:3px solid var(--accent);">
+              <span class="tag tag-dark" style="margin-bottom:10px;">Track A — 정기 프로그램 "회복의 아침"</span>
+              <div style="margin:10px 0 6px;"><span class="small ts">주기: </span><span class="small bold">매주 토요일 7:00~10:00</span></div>
+              <h3 style="margin-bottom:12px; font-size:14px; color:var(--accent);">2개 코스 운영</h3>
+              <div class="card" style="padding:14px; margin-bottom:10px; background:var(--accent-bg); border:none;">
+                <div class="bold" style="font-size:13px;">🅰️ 편도 코스 — 수도박물관 → 서울숲</div>
+                <div class="xs ts" style="margin-top:4px;">수도박물관 출발 → 2.5km 러닝/워킹 → 서울숲 회복정원 도착<br>스토리텔링 브리핑 후 이동, 정원에서 리커버리 체험</div>
+              </div>
+              <div class="card" style="padding:14px; margin-bottom:12px; background:var(--accent-bg); border:none;">
+                <div class="bold" style="font-size:13px;">🅱️ 왕복 코스 — 서울숲 출발 → 서울숲 복귀</div>
+                <div class="xs ts" style="margin-top:4px;">서울숲 출발 → 주변 코스 2.5km 순환 → 서울숲 회복정원 복귀<br>서울숲 내부 중심의 정원 탐방형 코스</div>
+              </div>
+              <div class="ib"><div class="ib-icon">🌿</div><div class="small">회복정원 리커버리 스트레칭 40분 + 정원 체험</div></div>
+              <div class="ib"><div class="ib-icon">🧘</div><div class="small">그라운딩 명상 20분 + 사운드배스</div></div>
+              <div class="ib"><div class="ib-icon">☕</div><div class="small">성수동 F&B 바우처 순환</div></div>
+              <div class="callout" style="margin-top:8px;">
+                <div class="callout-title">커뮤니티 리텐션 엔진</div>
+                <p class="xs">소규모·친밀·가디언 여정 시스템으로 재참여율 40%+ 목표</p>
+              </div>
+            </div>
+            <!-- Track B -->
+            <div class="card" style="border-top:3px solid var(--warning);">
+              <span class="tag tag-warn" style="margin-bottom:10px;">Track B — 월간 시그니처 "한강의 순환"</span>
+              <div style="margin:10px 0 6px;"><span class="small ts">주기: </span><span class="small bold">월 1회 (6회/시즌)</span></div>
+              <h3 style="margin-bottom:12px; font-size:14px; color:var(--warning);">순환 코스</h3>
+              <div class="card" style="padding:14px; margin-bottom:12px; background:rgba(184,134,11,0.06); border:none;">
+                <div class="bold" style="font-size:13px;">🔄 서울숲 → 한강변 → 서울숲 (순환형)</div>
+                <div class="xs ts" style="margin-top:4px;">서울숲 출발 → 한강변 러닝/워킹 → 서울숲 복귀<br>대규모 퍼포먼스형 정원 이벤트로 마무리</div>
+              </div>
+              <div class="ib"><div class="ib-icon">📸</div><div class="small">SNS 바이럴 · PR/미디어 축 설계</div></div>
+              <div class="ib"><div class="ib-icon">🎪</div><div class="small">대규모 퍼포먼스형 정원 이벤트</div></div>
+              <div class="ib"><div class="ib-icon">🔗</div><div class="small">신규 참여자 → Track A 유입 퍼널</div></div>
+              <div class="ib"><div class="ib-icon">🤝</div><div class="small">스폰서 노출 극대화 기회</div></div>
+              <div class="callout" style="margin-top:8px;">
+                <div class="callout-title">인지도·신규 유입 엔진</div>
+                <p class="xs">대규모로 사진 찍고, 미디어 끌고, Track A로 흡수</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 7: 3-HOUR FLOW ===== -->
+      <section class="slide" data-slide="6">
+        <div class="slide-header animate">
+          <div class="slide-number">06</div>
+          <div class="slide-header-text">
+            <h2>정기 프로그램 3시간 흐름</h2>
+            <div class="subtitle">편도 코스 & 왕복 코스 — Gather → Carry → Nurture → Still → Circulate</div>
+          </div>
+        </div>
+        <div class="slide-divider"></div>
+        <div class="slide-body">
+          <h3 class="animate delay-1" style="margin-bottom:10px;">🅰️ 편도 코스 (수도박물관 → 서울숲)</h3>
+          <div class="g5 animate delay-1" style="margin-bottom:20px;">
+            <div class="flow-step">
+              <div class="flow-time">07:00</div>
+              <div class="flow-title">🏛 Gather</div>
+              <div class="flow-desc">수도박물관 집결. 브리핑 + Impact Tracker 등록</div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-time">07:15</div>
+              <div class="flow-title">🏃 Carry</div>
+              <div class="flow-desc">수도박물관→서울숲 2.5km. 러닝 또는 워킹 선택. QR 스탬프</div>
+            </div>
+            <div class="flow-step" style="border-color:var(--accent); border-width:2px;">
+              <div class="flow-time">07:50</div>
+              <div class="flow-title">🌿 Nurture</div>
+              <div class="flow-desc">회복정원 도착. <strong>리커버리 스트레칭 40분</strong> + 정원 체험</div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-time">08:40</div>
+              <div class="flow-title">🧘 Still</div>
+              <div class="flow-desc">그라운딩 명상 20분. 맨발 체험. 사운드스케이프. 폼롤러</div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-time">09:20</div>
+              <div class="flow-title">🔄 Circulate</div>
+              <div class="flow-desc">성수동 바우처. 제휴 F&B. 커뮤니티 교류. 회복 리추얼</div>
+            </div>
+          </div>
+          <h3 class="animate delay-2" style="margin-bottom:10px;">🅱️ 왕복 코스 (서울숲 출발 → 서울숲 복귀)</h3>
+          <div class="g5 animate delay-2" style="margin-bottom:20px;">
+            <div class="flow-step">
+              <div class="flow-time">07:00</div>
+              <div class="flow-title">🌿 Gather</div>
+              <div class="flow-desc">서울숲 회복정원 집결. 브리핑 + 정원 탐방 가이드</div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-time">07:15</div>
+              <div class="flow-title">🏃 Carry</div>
+              <div class="flow-desc">서울숲 주변 2.5km 순환. 러닝/워킹 선택. QR 스탬프</div>
+            </div>
+            <div class="flow-step" style="border-color:var(--accent); border-width:2px;">
+              <div class="flow-time">07:50</div>
+              <div class="flow-title">🌿 Nurture</div>
+              <div class="flow-desc">서울숲 복귀. <strong>리커버리 스트레칭 40분</strong> + 기업정원 탐방</div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-time">08:40</div>
+              <div class="flow-title">🧘 Still</div>
+              <div class="flow-desc">그라운딩 명상 20분. 맨발 체험. 사운드스케이프. 폼롤러</div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-time">09:20</div>
+              <div class="flow-title">🔄 Circulate</div>
+              <div class="flow-desc">성수동 바우처. 제휴 F&B. 커뮤니티 교류</div>
+            </div>
+          </div>
+          <div class="callout animate delay-3">
+            <div class="callout-title">정원이 프로그램의 중심 — 움직임은 이동 수단</div>
+            <p class="small">전체 3시간 중 <strong>정원 체험(Nurture + Still)이 1시간 30분</strong>으로 절반을 차지. 이동(Carry)은 30분에 불과. 러너가 아닌 사람도 워킹/산책으로 충분히 참여 가능. <strong>정원박람회의 체험 프로그램으로서 정체성 확보</strong></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 8: RECOVERY GARDEN (공간 활용) ===== -->
+      <section class="slide" data-slide="7">
+        <div class="slide-header animate">
+          <div class="slide-number">07</div>
+          <div class="slide-header-text">
+            <h2>회복정원(Recovery Garden) 공간 활용</h2>
+            <div class="subtitle">서울시가 설계한 정원박람회 공간에 우리의 테마를 맞춰 120% 활용</div>
+          </div>
+        </div>
+        <div class="slide-divider"></div>
+        <div class="slide-body">
+          <div class="callout animate delay-1" style="margin-top:0; margin-bottom:20px;">
+            <div class="callout-title">공간 활용 전략 — 서울시 가든을 우리 테마에 맞춰 조닝</div>
+            <p class="small">국제정원박람회 내 공간은 서울시에서 주제별로 설계·진행 예정. 우리는 이 <strong>기존 공간을 테마별로 나누어 활용</strong>하여 행사를 진행. 서울시가 만든 가든을 120% 활용하게 되는 구조 → 박람회 정책과 완전히 부합</p>
+          </div>
+          <div class="g4 animate delay-2">
+            <div class="card" style="text-align:center;">
+              <div style="font-size:2rem; margin-bottom:8px;">💧</div>
+              <span class="tag tag-green" style="margin-bottom:6px;">ZONE 1</span>
+              <h3 style="margin:6px 0;">물의 관문</h3>
+              <p class="xs ts">Water Gate. 수경시설 활용 + Impact Tracker. 물 붓기 의식으로 프로그램 시작. 촉각+시각</p>
+            </div>
+            <div class="card" style="text-align:center;">
+              <div style="font-size:2rem; margin-bottom:8px;">🌱</div>
+              <span class="tag tag-green" style="margin-bottom:6px;">ZONE 2</span>
+              <h3 style="margin:6px 0;">회복의 마당</h3>
+              <p class="xs ts">Recovery Yard. 잔디+매트. 스트레칭·폼롤러 체험. 파트너 업체 운영. 촉각+청각</p>
+            </div>
+            <div class="card" style="text-align:center;">
+              <div style="font-size:2rem; margin-bottom:8px;">🌲</div>
+              <span class="tag tag-green" style="margin-bottom:6px;">ZONE 3</span>
+              <h3 style="margin:6px 0;">고요의 숲</h3>
+              <p class="xs ts">Still Grove. 나무 그늘 명상. 라벤더·로즈마리 식재 구역 활용. 사운드 시스템. 후각+청각</p>
+            </div>
+            <div class="card" style="text-align:center;">
+              <div style="font-size:2rem; margin-bottom:8px;">☕</div>
+              <span class="tag tag-green" style="margin-bottom:6px;">ZONE 4</span>
+              <h3 style="margin:6px 0;">순환의 바</h3>
+              <p class="xs ts">Cycle Bar. 허브티·건강음료. F&B 파트너 운영. 커뮤니티 교류 공간. 미각+시각</p>
+            </div>
+          </div>
+          <div class="g2 animate delay-3" style="margin-top:18px;">
+            <div class="callout" style="margin-top:0;">
+              <div class="callout-title">박람회 참여 방식</div>
+              <p class="small">기업정원 50개 중 1개로 참여 신청 <strong>또는</strong> 'Sensory Garden' 영역 내 프로그램 운영 파트너십 제안. 팝업이 아닌 <strong>'정원 공간 + 프로그램 운영권'</strong>으로 접근</p>
+            </div>
+            <div class="callout" style="margin-top:0;">
+              <div class="callout-title">정원 안에서 재미 요소</div>
+              <p class="small">큰 새싹 조형물, 대형 꽃 설치물 등 <strong>포토존</strong> 배치. 코스마다 QR → 리워드 게임 형태 활용. 정원 홍보를 위한 <strong>AR 엔터테인먼트 요소</strong> 결합</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 9: FACILITY MAP (서울숲 내부) ===== -->
+      <section class="slide" data-slide="8">
+        <div class="slide-header animate">
+          <div class="slide-number">08</div>
+          <div class="slide-header-text">
+            <h2>서울숲 내 공간 연계 — "물의 여정"</h2>
+            <div class="subtitle">서울숲 내부에서 물의 흐름을 따라 정원을 연결하는 스토리라인</div>
+          </div>
+        </div>
+        <div class="slide-divider"></div>
+        <div class="slide-body">
+          <div class="g2 animate delay-1">
+            <div>
+              <table class="data-table" style="margin-bottom:16px;">
+                <thead><tr><th>시설</th><th>위치</th><th>연계 방안</th><th>기대 효과</th></tr></thead>
+                <tbody>
+                  <tr><td>🏛 수도박물관</td><td>서울숲 인접</td><td>편도 코스 출발점 + 브리핑</td><td>공공기관 협력 스토리</td></tr>
+                  <tr><td>🌿 생태숲</td><td>서울숲 내부</td><td>왕복 코스 핵심 구간</td><td>자연치유 경험 극대화</td></tr>
+                  <tr><td>💧 습지생태원</td><td>서울숲 내부</td><td>'물의 여정' 스토리 포인트</td><td>수생식물·물 순환 체험</td></tr>
+                  <tr><td>🌳 서울숲 광장</td><td>서울숲 중심</td><td>회복정원 메인 거점</td><td>리커버리 프로그램 핵심</td></tr>
+                  <tr><td>🌊 뚝섬한강공원</td><td>서울숲 연결</td><td>Track B 순환 코스 경로</td><td>대규모 이벤트 공간</td></tr>
+                  <tr><td>🏢 커뮤니티센터</td><td>서울숲 내부</td><td>우천 시 실내 대체 공간</td><td>날씨 리스크 대응</td></tr>
+                </tbody>
+              </table>
+              <div class="callout">
+                <div class="callout-title">'물의 여정' — 서울숲 안에서 완성되는 스토리</div>
+                <p class="small">습지생태원의 물 → 생태숲의 녹음 → 광장의 회복정원으로 이어지는 <strong>서울숲 내부 순환 스토리</strong>. 외부로 나가지 않아도 물·자연·회복의 흐름을 온전히 체험. 편도 코스는 수도박물관에서 시작해 서울숲으로 '물을 가져오는' 확장 스토리</p>
+              </div>
+            </div>
+            <div>
+              <h3 style="margin-bottom:14px;">서울숲 내 공간 흐름</h3>
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                <div style="display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:10px; background:var(--surface); border:1px solid var(--border);">
+                  <span style="font-size:18px;">💧</span>
+                  <div style="flex:1;"><div class="bold" style="font-size:13px;">습지생태원</div><div class="xs ts">물의 시작 · 수생식물 관찰</div></div>
+                </div>
+                <div style="text-align:center; color:var(--accent); font-weight:700; font-size:13px;">↓ 정원 산책로</div>
+                <div style="display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:10px; background:var(--surface); border:1px solid var(--border);">
+                  <span style="font-size:18px;">🌿</span>
+                  <div style="flex:1;"><div class="bold" style="font-size:13px;">생태숲 구간</div><div class="xs ts">자연 치유 · 삼림욕 구간</div></div>
+                </div>
+                <div style="text-align:center; color:var(--accent); font-weight:700; font-size:13px;">↓ 정원 탐방</div>
+                <div style="display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:10px; background:var(--surface); border:2px solid var(--accent);">
+                  <span style="font-size:18px;">🌱</span>
+                  <div style="flex:1;"><div class="bold accent" style="font-size:13px;">회복정원 (4 Zone)</div><div class="xs ts">리커버리 · 스트레칭 · 명상 · F&B</div></div>
+                  <span class="tag tag-dark" style="font-size:10px;">핵심 거점</span>
+                </div>
+                <div style="text-align:center; color:var(--accent); font-weight:700; font-size:13px;">↓ 바우처</div>
+                <div style="display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:10px; background:var(--surface); border:1px solid var(--border);">
+                  <span style="font-size:18px;">🏘</span>
+                  <div style="flex:1;"><div class="bold" style="font-size:13px;">성수동 상권</div><div class="xs ts">카페 · F&B · 리테일</div></div>
+                  <span class="xs ts">경제 순환</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 10: PRICING (기본+옵션형) ===== -->
+      <section class="slide" data-slide="9">
+        <div class="slide-header animate">
+          <div class="slide-number">09</div>
+          <div class="slide-header-text">
+            <h2>티켓 및 수익 모델</h2>
+            <div class="subtitle">기본 참가권 + 옵션 추가 방식 — '회복' 콘셉트에 맞는 비경쟁형 구조</div>
+          </div>
+        </div>
+        <div class="slide-divider"></div>
+        <div class="slide-body">
+          <div class="g2 animate delay-1">
+            <div>
+              <h3 style="margin-bottom:12px;">티켓 구조 — 기본 + 옵션형</h3>
+              <table class="data-table">
+                <thead><tr><th>티켓 유형</th><th>포함 내용</th><th>가격(안)</th><th>비고</th></tr></thead>
+                <tbody>
+                  <tr><td class="bold">기본 참가권</td><td class="small">Re-Move 코스 참가 (러닝/워킹)<br>웰컴킷 + 수령창사원 라운지 입장</td><td class="bold accent">79,000원</td><td class="xs">전체 기본</td></tr>
+                  <tr><td class="bold">옵션: Re-Align</td><td class="small">75분 DJ-powered 리커버리 스트레칭</td><td class="accent">+30,000원</td><td class="xs">선택</td></tr>
+                  <tr><td class="bold">옵션: Re-Set 명상</td><td class="small">30분 가이드 명상 + 스킨케어</td><td class="accent">+20,000원</td><td class="xs">선택</td></tr>
+                  <tr><td class="bold">옵션: 회복식</td><td class="small">창사원 리커버리 푸드 패키지</td><td class="accent">+15,000원</td><td class="xs">선택</td></tr>
+                  <tr><td class="bold">옵션: 전문가 토크</td><td class="small">전문가 세션 우선 입장권</td><td class="accent">+10,000원</td><td class="xs">선택</td></tr>
+                  <tr style="background:var(--accent-bg);"><td class="bold">풀 패키지</td><td class="small">기본 + 전체 옵션 포함<br>파트너 바우처 5종</td><td class="bold accent">139,000원</td><td class="xs">올인원</td></tr>
+                  <tr style="background:var(--accent-bg);"><td class="bold">VIP 패키지</td><td class="small">풀 패키지 + 체성분 측정<br>전용 라운지 + 사우나 바우처</td><td class="bold accent">189,000원</td><td class="xs">프리미엄</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <h3 style="margin-bottom:12px;">수익 구조 포인트</h3>
+              <div class="card" style="margin-bottom:12px;">
+                <div class="bold" style="margin-bottom:8px;">💡 등급제가 아닌 옵션형 — '회복' 콘셉트 부합</div>
+                <p class="small ts">경쟁이나 등급이 아닌, 참여자가 <strong>자신의 회복에 필요한 옵션을 자유롭게 선택</strong>하는 구조. '회복'이라는 콘셉트에 맞게 개인 맞춤형 경험을 설계</p>
+              </div>
+              <div class="card" style="margin-bottom:12px;">
+                <h3 style="font-size:14px; margin-bottom:8px;">🏢 B2B 기업 패키지</h3>
+                <div class="ib"><div class="ib-icon">👥</div><div class="small"><strong>Team Recovery (10~30명)</strong> — 인당 25,000원. 풀패키지 + 팀 전용 시간대 + ESG 인증서</div></div>
+                <div class="ib"><div class="ib-icon">🌿</div><div class="small"><strong>Corporate Garden (시즌)</strong> — 200만~500만원. 공간 운영권 + 기업명 브랜딩</div></div>
+              </div>
+              <div class="card">
+                <h3 style="font-size:14px; margin-bottom:8px;">🤝 파트너 업체 연계</h3>
+                <div class="ib"><div class="ib-icon">💆</div><div class="small"><strong>회복 체험</strong> — 테라바디, FS8, 로컬 스튜디오 | 티켓 매출 7:3</div></div>
+                <div class="ib"><div class="ib-icon">☕</div><div class="small"><strong>F&B</strong> — 천상가옥, LOOOP, Super Matcha | 바우처 포함</div></div>
+                <div class="ib"><div class="ib-icon">👟</div><div class="small"><strong>러닝/스포츠</strong> — Good Runner Co., 무신사, On Running</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 11: GUARDIAN JOURNEY (비경쟁) ===== -->
+      <section class="slide" data-slide="10">
+        <div class="slide-header animate">
+          <div class="slide-number">10</div>
+          <div class="slide-header-text">
+            <h2>'서울숲 가디언' 회복 여정</h2>
+            <div class="subtitle">경쟁이 아닌 성장 — 참여할수록 깊어지는 나만의 회복 이야기</div>
+          </div>
+        </div>
+        <div class="slide-divider"></div>
+        <div class="slide-body">
+          <div class="g2 animate delay-1">
+            <div>
+              <p class="small ts" style="margin-bottom:14px;">등급이 아닌 <strong>'여정의 단계'</strong>. 누가 더 높은지 비교하는 것이 아니라, 나의 회복 여정이 얼마나 깊어졌는지를 기록합니다. 씨앗에서 숲이 되기까지, 각자의 속도로.</p>
+              <div class="journey-card" style="margin-bottom:8px;">
+                <div class="journey-icon">🌱</div>
+                <div style="flex:1;">
+                  <div class="bold">Seed <span class="ts" style="font-weight:400;">씨앗의 시작</span></div>
+                  <div class="xs ts">첫 참여 · "첫 번째 걸음을 뗀 사람"</div>
+                </div>
+                <div class="xs ts" style="text-align:right;">회복정원 접근권<br>Impact Tracker<br>시즌 뉴스레터</div>
+              </div>
+              <div class="journey-connector">나의 여정이 이어집니다 ↓</div>
+              <div class="journey-card" style="margin-bottom:8px;">
+                <div class="journey-icon">🌿</div>
+                <div style="flex:1;">
+                  <div class="bold">Sprout <span class="ts" style="font-weight:400;">싹이 트는 순간</span></div>
+                  <div class="xs ts">3회 참여 · "정원에 새싹을 틔운 사람"</div>
+                </div>
+                <div class="xs ts" style="text-align:right;">제휴 카페 10% 할인<br>전용 보조 물통</div>
+              </div>
+              <div class="journey-connector">회복이 깊어집니다 ↓</div>
+              <div class="journey-card" style="margin-bottom:8px;">
+                <div class="journey-icon">🌸</div>
+                <div style="flex:1;">
+                  <div class="bold">Bloom <span class="ts" style="font-weight:400;">꽃이 피는 날</span></div>
+                  <div class="xs ts">6회 참여 · "정원을 피운 사람"</div>
+                </div>
+                <div class="xs ts" style="text-align:right;">팀빌딩 10% 할인<br>시그니처 이벤트 우선<br>명예 가드너 플레이트</div>
+              </div>
+              <div class="journey-connector">숲을 이루어 갑니다 ↓</div>
+              <div class="journey-card">
+                <div class="journey-icon">🌳</div>
+                <div style="flex:1;">
+                  <div class="bold">Forest <span class="ts" style="font-weight:400;">숲이 된 사람</span></div>
+                  <div class="xs ts">12회 (시즌권) · "숲을 만든 사람"</div>
+                </div>
+                <div class="xs ts" style="text-align:right;">성수동 제휴 20% 할인<br>다음 시즌 '앰버서더'<br>연말 감사 이벤트</div>
+              </div>
+            </div>
+            <div>
+              <h3 style="margin-bottom:14px;">리텐션 퍼널</h3>
+              <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:20px;">
+                <div style="display:flex; align-items:center; gap:10px; padding:12px 16px; border-radius:10px; background:var(--surface); border:1px solid var(--border);"><div style="flex:1; font-weight:600; font-size:13px;">Track B 신규 유입</div><div class="bold accent">300~500명/회</div></div>
+                <div style="text-align:center; color:var(--accent); font-size:13px; padding:3px 0;">↓ Track A 전환 목표 20%</div>
+                <div style="display:flex; align-items:center; gap:10px; padding:12px 16px; border-radius:10px; background:var(--surface); border:1px solid var(--border);"><div style="flex:1; font-weight:600; font-size:13px;">Seed 가디언 등록</div><div class="bold accent">60~100명/회</div></div>
+                <div style="text-align:center; color:var(--accent); font-size:13px; padding:3px 0;">↓ 재참여율 목표 40%+</div>
+                <div style="display:flex; align-items:center; gap:10px; padding:12px 16px; border-radius:10px; background:var(--surface); border:2px solid var(--accent);"><div style="flex:1; font-weight:600; font-size:13px;">활성 커뮤니티</div><div class="bold accent">시즌 200명+</div></div>
+              </div>
+              <div class="callout" style="margin-top:0;">
+                <div class="callout-title">데이터 생산 구조 — 서울시 핵심 가치</div>
+                <p class="small">참여자가 <strong>자발적으로 데이터를 생산</strong>하는 구조. 공원 이용 패턴, 건강 지표, 만족도 등 서울시가 컨트롤하지 않아도 자동 축적. 사람들이 몰리는 것을 분산시키고 운영 정책에 영향을 줄 수 있는 <strong>시민 데이터 자산</strong></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 12: SEASONAL ===== -->
+      <section class="slide" data-slide="11">
+        <div class="slide-header animate">
+          <div class="slide-number">11</div>
+          <div class="slide-header-text">
+            <h2>시즌별 테마 운영</h2>
+            <div class="subtitle">매주 운영에서도 새로움을 유지하는 시즌 콘텐츠 + 비수기 전략</div>
+          </div>
+        </div>
+        <div class="slide-divider"></div>
+        <div class="slide-body">
+          <div class="g3 animate delay-1">
+            <div class="season-card">
+              <div class="season-header" style="background:linear-gradient(135deg, #FFE0EC, #FFEEF4); color:#C73E7A;">🌸 5~6월 · 봄의 각성 Awakening</div>
+              <div class="season-body">봄꽃 사이 리커버리 스트레칭 + 새벽 허브티. '정원의 첫 숨' 컨셉<br><br><strong>정원:</strong> 봄꽃 식재·장미 툴린<br><strong>파트너:</strong> 봄 시즌 한정 음료<br><strong>특별:</strong> 봄꽃 식재 워크숍 + 씨앗 나눔</div>
+            </div>
+            <div class="season-card">
+              <div class="season-header" style="background:linear-gradient(135deg, #E0F0FF, #D0EAFF); color:#2E7ABF;">❄️ 7~8월 · 여름의 쿨링 Cooling</div>
+              <div class="season-body">새벽 6시 시작 (열대야 회피). 미스트 스트레칭 + 물내림 사운드<br><br><strong>정원:</strong> 수생식물·연꽃 감상<br><strong>파트너:</strong> 쿨링 미스트 장비<br><strong>비수기:</strong> 코어층 집중 케어 + 물의 축제</div>
+            </div>
+            <div class="season-card">
+              <div class="season-header" style="background:linear-gradient(135deg, #FFF0E0, #FFECD0); color:#B8720B;">🍂 9~10월 · 가을의 순환 Circulation</div>
+              <div class="season-body">단풍 사이 명상 + 수확 체험. '순환의 총결산' 파이널 이벤트<br><br><strong>정원:</strong> 단풍·체리·국화<br><strong>파트너:</strong> 수확 테마 F&B<br><strong>특별:</strong> 시즌 최종 가디언 시상식</div>
+            </div>
+          </div>
+          <div class="callout animate delay-2" style="margin-top:20px;">
+            <div class="callout-title">정원박람회 정책 준수 — 상업 팝업이 아닌 정원 활용</div>
+            <p class="small">박람회 내 팝업 운영 불가 → '회복정원'은 <strong>'정원 공간 활용 + 프로그램 운영'</strong>으로 신청. 기업정원 50개 중 1개 또는 'Sensory Garden' 파트너십. 상업적 팝업이 아닌 <strong>성수동 바우처 연계</strong>로 경제적 순환 실현</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 13: SEOUL CITY (강화된 1장) ===== -->
+      <section class="slide" data-slide="12">
+        <div class="slide-header animate">
+          <div class="slide-number">12</div>
+          <div class="slide-header-text">
+            <h2>서울시 어젠다 — 하나의 프로그램, 여섯 가지 해답</h2>
+            <div class="subtitle">'회복의 순환'이 서울시의 6대 과제를 동시에 충족하는 이유</div>
+          </div>
+        </div>
+        <div class="slide-divider"></div>
+        <div class="slide-body">
+          <div class="g3 animate delay-1">
+            <div class="agenda-card">
+              <div class="agenda-icon">🌿</div>
+              <div class="agenda-title">정원박람회 활성화</div>
+              <div class="agenda-desc">'보는 정원'에서 <strong>'경험하는 정원'</strong>으로 전환. 방문객이 정원을 직접 걷고, 쉬고, 회복하는 <strong>체험형 콘텐츠</strong>를 통해 박람회의 가치를 극대화. 기업정원 공간을 120% 활용하는 프로그램 설계</div>
+              <div class="agenda-metric">→ 박람회 방문객 체류시간 2배 확대 목표</div>
+            </div>
+            <div class="agenda-card">
+              <div class="agenda-icon">💚</div>
+              <div class="agenda-title">시민 건강 증진</div>
+              <div class="agenda-desc">러닝+걷기+정원 리커버리를 결합한 <strong>복합 건강 프로그램</strong>. 운동인뿐 아니라 산책하는 일반 시민·가족까지 포괄. 참여자 건강 데이터가 <strong>자동 축적</strong>되어 정책 근거 자료로 활용 가능</div>
+              <div class="agenda-metric">→ 시즌 누적 3,000명+ 참여 / 건강 데이터 자산화</div>
+            </div>
+            <div class="agenda-card">
+              <div class="agenda-icon">♻️</div>
+              <div class="agenda-title">ESG / 지속가능성</div>
+              <div class="agenda-desc"><strong>친환경 이벤트</strong> 운영 (제로웨이스트 목표) + 탄소 절감 효과 측정 + 물 순환 스토리텔링. 기업 ESG 인증서 발급을 통한 <strong>B2B 참여 유도</strong>. 정원 자체가 지속가능한 운영 모델의 상징</div>
+              <div class="agenda-metric">→ B2B 계약 20건+ / ESG 인증서 발급</div>
+            </div>
+            <div class="agenda-card">
+              <div class="agenda-icon">🏘</div>
+              <div class="agenda-title">지역경제 순환</div>
+              <div class="agenda-desc">성수동 상권 <strong>바우처 연계</strong>로 참여자 소비를 지역으로 유도. 서울숲에서 경험한 후 성수동 카페·F&B·리테일로 자연스럽게 이동. <strong>관광만 하고 떠나지 않는</strong> 체류형 소비 패턴 형성</div>
+              <div class="agenda-metric">→ 지역 F&B 매출 증가 / 선순환 구조 정착</div>
+            </div>
+            <div class="agenda-card">
+              <div class="agenda-icon">🏛</div>
+              <div class="agenda-title">문화시설 활용</div>
+              <div class="agenda-desc">수도박물관을 프로그램 <strong>출발점</strong>으로 활용하여 이용객 증가 유도. 공공 문화시설과 민간 프로그램의 <strong>협력 모델</strong> 제시. 서울숲 내 기존 시설(커뮤니티센터, 생태숲 등) 활용 극대화</div>
+              <div class="agenda-metric">→ 수도박물관 이용객 증가 / 공공-민간 협력 모델</div>
+            </div>
+            <div class="agenda-card">
+              <div class="agenda-icon">✈️</div>
+              <div class="agenda-title">관광 콘텐츠</div>
+              <div class="agenda-desc">글로벌 러닝·웰니스 관광객 유치 가능한 <strong>서울 정원 관광 브랜딩</strong>. '정원에서의 리커버리'라는 독창적 콘텐츠로 국제적 차별화. SNS 도달 50만+을 통한 <strong>자발적 홍보</strong> 효과</div>
+              <div class="agenda-metric">→ SNS 도달 50만+ / 글로벌 웰니스 관광 유치</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 14: ACTION PLAN ===== -->
+      <section class="slide" data-slide="13">
+        <div class="slide-header animate">
+          <div class="slide-number">13</div>
+          <div class="slide-header-text">
+            <h2>즉시 실행 플랜 (W1~W4)</h2>
+            <div class="subtitle">핵심 의사결정 포인트와 산출물 중심 주간 로드맵</div>
+          </div>
+        </div>
+        <div class="slide-divider"></div>
+        <div class="slide-body">
+          <div class="g2 animate delay-1">
+            <div>
+              <div class="tl-item">
+                <div class="tl-week">W1</div>
+                <div class="tl-content">
+                  <div class="bold" style="font-size:14px;">수도박물관 협력 협의 시작</div>
+                  <div class="xs ts">편도 코스 출발점 확보 | John + 행정</div>
+                  <div class="xs accent bold" style="margin-top:3px;">→ MOU 초안</div>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-week">W1</div>
+                <div class="tl-content">
+                  <div class="bold" style="font-size:14px;">박람회 기업정원 참여 or Sensory Garden 파트너십</div>
+                  <div class="xs ts">두 채널 병행 신청 | John + 기획</div>
+                  <div class="xs accent bold" style="margin-top:3px;">→ 참여 신청서</div>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-week">W2</div>
+                <div class="tl-content">
+                  <div class="bold" style="font-size:14px;">회복정원 4 Zone 공간 활용 계획 + 조경 협의</div>
+                  <div class="xs ts">서울시 정원 공간에 테마 조닝 맞추기 | John + 디자인</div>
+                  <div class="xs accent bold" style="margin-top:3px;">→ 공간 활용 컨셉안</div>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-week">W2</div>
+                <div class="tl-content">
+                  <div class="bold" style="font-size:14px;">파트너 업체 섭외: FS8, Good Runner Co., 로컬 F&B</div>
+                  <div class="xs ts">수익 분배 조건 협의 | John + 영업</div>
+                  <div class="xs accent bold" style="margin-top:3px;">→ 파트너십 제안서</div>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-week">W3</div>
+                <div class="tl-content">
+                  <div class="bold" style="font-size:14px;">브랜드 아이덴티티 + 티켓 가격체계 확정</div>
+                  <div class="xs ts">명칭/로고/카비주얼 + 옵션형 가격 확정 | John + 디자인/마케팅</div>
+                  <div class="xs accent bold" style="margin-top:3px;">→ Brand Guide v1.0</div>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-week">W4</div>
+                <div class="tl-content">
+                  <div class="bold" style="font-size:14px;">App/웹 MVP: 예약 + Impact Tracker + 가디언 여정</div>
+                  <div class="xs ts">와이어프레임 → 개발 착수 | John + 개발</div>
+                  <div class="xs accent bold" style="margin-top:3px;">→ PRD + 와이어프레임</div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 style="margin-bottom:14px;">핵심 의사결정 포인트</h3>
+              <div class="card" style="margin-bottom:16px; padding:18px;">
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                  <div style="width:12px; height:12px; border-radius:50%; background:#E74C3C;"></div>
+                  <div class="bold" style="font-size:13px;">W1: 박람회 참여 방식</div>
+                </div>
+                <div class="xs ts">기업정원 vs Sensory Garden → <strong>두 채널 병행 신청</strong></div>
+                <div style="display:flex; align-items:center; gap:8px; margin:12px 0 8px;">
+                  <div style="width:12px; height:12px; border-radius:50%; background:#F1C40F;"></div>
+                  <div class="bold" style="font-size:13px;">W2: 수도박물관 협력 확인</div>
+                </div>
+                <div class="xs ts">협력 가능 시 Plan A(편도 코스) / 불가 시 Plan B(왕복 코스 전용)</div>
+                <div style="display:flex; align-items:center; gap:8px; margin:12px 0 8px;">
+                  <div style="width:12px; height:12px; border-radius:50%; background:#27AE60;"></div>
+                  <div class="bold" style="font-size:13px;">W3: 편도/왕복 비율 조정</div>
+                </div>
+                <div class="xs ts">파일럿 4회 데이터로 참여자 선호 비율 확인 후 확정</div>
+              </div>
+              <h3 style="margin-bottom:10px;">6개월 KPI 목표</h3>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <div class="stat-card" style="padding:14px;"><div class="stat-value" style="font-size:1.3rem;">3,000명+</div><div class="stat-label">누적 참여자</div></div>
+                <div class="stat-card" style="padding:14px;"><div class="stat-value" style="font-size:1.3rem;">40%+</div><div class="stat-label">재참여율</div></div>
+                <div class="stat-card" style="padding:14px;"><div class="stat-value" style="font-size:1.3rem;">50명+</div><div class="stat-label">Forest 가디언</div></div>
+                <div class="stat-card" style="padding:14px;"><div class="stat-value" style="font-size:1.3rem;">20건+</div><div class="stat-label">B2B 계약</div></div>
+                <div class="stat-card" style="padding:14px;"><div class="stat-value" style="font-size:1.3rem;">50만+</div><div class="stat-label">SNS 도달</div></div>
+                <div class="stat-card" style="padding:14px;"><div class="stat-value" style="font-size:1.3rem;">선순환</div><div class="stat-label">지역경제 구조</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 15: CLOSING ===== -->
+      <section class="slide slide-closing" data-slide="14">
+        <div class="closing-content" style="position:relative; z-index:1;">
+          <div class="hero-badge animate" style="margin-bottom:32px;">2026 서울숲 국제정원박람회 × 회복의 순환</div>
+          <h1 class="animate delay-1" style="font-size:clamp(2.5rem,5vw,3.8rem); color:#fff; margin-bottom:24px;">정원이 건강이 되고,<br>건강이 문화가 되는<br>서울숲을 만듭니다</h1>
+          <p class="animate delay-2" style="color:rgba(255,255,255,0.7); font-size:1.1rem; max-width:600px; margin:0 auto 40px; line-height:1.7;">서울숲을 '매일 찾고 싶은 공간'으로.<br>정원 체험을 통해 시민의 건강과 지역의 경제가 함께 순환하는 모델.</p>
+          <div style="display:flex; gap:48px; justify-content:center;" class="animate delay-3">
+            <div style="text-align:center;"><div style="font-size:2rem; font-weight:800; color:#7ACC62;">명분</div><div style="font-size:13px; color:rgba(255,255,255,0.6); margin-top:4px;">시민 건강 + 정원 활성화 + ESG</div></div>
+            <div style="text-align:center;"><div style="font-size:2rem; font-weight:800; color:#7ACC62;">실리</div><div style="font-size:13px; color:rgba(255,255,255,0.6); margin-top:4px;">관광 수익 + 데이터 자산 + 지역경제</div></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <nav class="slide-nav" aria-label="Slide navigation">
+    <button onclick="prevSlide()" aria-label="Previous slide"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <span class="slide-counter" id="slideCounter">1 / 15</span>
+    <button onclick="nextSlide()" aria-label="Next slide"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+  </nav>
+
+  <script>
+    function toggleMenu() { var d = document.getElementById('vizMenuDropdown'); if (d) d.classList.toggle('open'); }
+    document.addEventListener('click', function(e) { if (!e.target.closest('.viz-menu')) { var d = document.getElementById('vizMenuDropdown'); if (d) d.classList.remove('open'); } });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { var d = document.getElementById('vizMenuDropdown'); if (d) d.classList.remove('open'); } });
+
+    var savedTheme = localStorage.getItem('viz-theme');
+    var currentTheme = savedTheme || 'light';
+    function applyTheme(t) {
+      document.documentElement.className = 'theme-' + t;
+      document.getElementById('themeIcon').textContent = t === 'dark' ? '🌙' : '☀️';
+      document.getElementById('themeLabel').textContent = t === 'dark' ? 'Dark' : 'Light';
+      localStorage.setItem('viz-theme', t); currentTheme = t;
+      if (typeof onThemeChange === 'function') onThemeChange();
+    }
+    function cycleTheme() { applyTheme(currentTheme === 'dark' ? 'light' : 'dark'); }
+    applyTheme(currentTheme);
+
+    var currentSlide = 0;
+    var slides = document.querySelectorAll('.slide');
+    var totalSlides = slides.length;
+    var isAnimating = false;
+
+    function showSlide(index) {
+      if (isAnimating || index < 0 || index >= totalSlides || index === currentSlide) return;
+      isAnimating = true;
+      var dir = index > currentSlide ? 1 : -1;
+      slides[currentSlide].classList.remove('active');
+      slides[currentSlide].classList.add(dir > 0 ? 'prev' : '');
+      if (dir < 0) { slides[currentSlide].style.transform = 'translateX(60px)'; slides[currentSlide].style.opacity = '0'; }
+      currentSlide = index;
+      slides[currentSlide].classList.remove('prev');
+      slides[currentSlide].classList.add('active');
+      slides[currentSlide].style.transform = ''; slides[currentSlide].style.opacity = '';
+      document.getElementById('slideCounter').textContent = (currentSlide + 1) + ' / ' + totalSlides;
+      document.getElementById('progressBar').style.width = ((currentSlide + 1) / totalSlides * 100) + '%';
+      var animEls = slides[currentSlide].querySelectorAll('.animate');
+      animEls.forEach(function(el) { el.style.animation = 'none'; el.offsetHeight; el.style.animation = ''; });
+      setTimeout(function() { isAnimating = false; }, 500);
+    }
+    function nextSlide() { showSlide(currentSlide + 1); }
+    function prevSlide() { showSlide(currentSlide - 1); }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); nextSlide(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+    });
+    var touchStartX = 0;
+    document.addEventListener('touchstart', function(e) { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    document.addEventListener('touchend', function(e) { var diff = touchStartX - e.changedTouches[0].screenX; if (Math.abs(diff) > 50) { diff > 0 ? nextSlide() : prevSlide(); } }, { passive: true });
+
+    document.querySelectorAll('[data-reveal]').forEach(function(el) { el.classList.add('reveal'); });
+    var revealObserver = new IntersectionObserver(function(entries) { entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } }); }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(function(el) { revealObserver.observe(el); });
+
+    function animateCounters() {
+      document.querySelectorAll('[data-count]').forEach(function(el) {
+        if (el.dataset.counted) return; el.dataset.counted = '1';
+        var target = parseFloat(el.dataset.count), prefix = el.dataset.prefix || '', suffix = el.dataset.suffix || '';
+        var start = performance.now(), duration = 1200;
+        (function tick(now) { var p = Math.min((now - start) / duration, 1), eased = 1 - Math.pow(1 - p, 3); el.textContent = prefix + Math.round(target * eased).toLocaleString() + suffix; if (p < 1) requestAnimationFrame(tick); })(start);
+      });
+    }
+    var counterEl = document.querySelector('[data-count]');
+    if (counterEl) { var cObs = new IntersectionObserver(function(entries) { entries.forEach(function(e) { if (e.isIntersecting) { animateCounters(); cObs.disconnect(); } }); }, { threshold: 0.3 }); cObs.observe(counterEl); }
+
+    // Charts
+    var chartsBuilt = false;
+    function resetCanvas(id) { var old = document.getElementById(id); if (!old) return null; var p = old.parentNode; var c = document.createElement('canvas'); c.id = id; c.setAttribute('role', 'img'); c.setAttribute('aria-label', old.getAttribute('aria-label') || 'Chart'); p.replaceChild(c, old); return c; }
+
+    function buildCharts() {
+      if (typeof Chart === 'undefined') return;
+      var isDark = document.documentElement.classList.contains('theme-dark');
+      var tc = isDark ? '#E8EDDF' : '#1a2e0a';
+      var gc = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
+      var ac = isDark ? '#5CB840' : '#2D6A1E';
+
+      var ctx1 = resetCanvas('chartPop');
+      if (ctx1) {
+        new Chart(ctx1, {
+          type: 'bar',
+          data: { labels: ['2019','2020','2021','2022','2023','2024','2025'], datasets: [
+            { label: '러닝/조깅 (만명)', data: [380,420,500,580,680,780,800], backgroundColor: ac, borderRadius: 4 },
+            { label: '걷기 운동 (만명)', data: [1200,1300,1400,1500,1600,1700,1800], backgroundColor: isDark ? 'rgba(92,184,64,0.3)' : 'rgba(45,106,30,0.2)', borderRadius: 4 }
+          ]},
+          options: { responsive:true, maintainAspectRatio:false, plugins:{ tooltip:{enabled:true, padding:10, cornerRadius:8}, legend:{labels:{color:tc, font:{family:'Noto Sans KR',size:10}}} }, scales:{ x:{ticks:{color:tc,font:{size:10}},grid:{color:gc}}, y:{ticks:{color:tc,font:{size:10}},grid:{color:gc}} }, layout:{padding:6} }
+        });
+      }
+
+      var ctx2 = resetCanvas('chartMkt');
+      if (ctx2) {
+        new Chart(ctx2, {
+          type: 'line',
+          data: { labels: ['2020','2021','2022','2023','2024','2025E'], datasets: [
+            { label: '웰니스 시장 (조원)', data: [1.2,1.4,1.6,1.8,1.95,2.1], borderColor: ac, backgroundColor: isDark ? 'rgba(92,184,64,0.1)' : 'rgba(45,106,30,0.08)', fill:true, tension:0.4, pointRadius:0, pointHoverRadius:6 },
+            { label: '정원치유 프로그램 참여 (만명)', data: [8,12,18,28,42,60], borderColor: isDark?'#7ACC62':'#4A8E3A', backgroundColor:'transparent', borderDash:[5,5], tension:0.4, pointRadius:0, pointHoverRadius:6, yAxisID:'y2' }
+          ]},
+          options: { responsive:true, maintainAspectRatio:false, plugins:{ tooltip:{enabled:true, padding:10, cornerRadius:8}, legend:{labels:{color:tc, font:{family:'Noto Sans KR',size:10}}} }, scales:{ x:{ticks:{color:tc,font:{size:10}},grid:{color:gc}}, y:{ticks:{color:tc,font:{size:10}},grid:{color:gc},position:'left'}, y2:{ticks:{color:tc,font:{size:10}},grid:{display:false},position:'right'} }, layout:{padding:6} }
+        });
+      }
+      chartsBuilt = true;
+    }
+    function onThemeChange() { chartsBuilt = false; setTimeout(buildCharts, 100); }
+    window.addEventListener('load', buildCharts);
+
+    async function downloadImage() {
+      var menu = document.querySelector('.viz-menu'); var nav = document.querySelector('.slide-nav');
+      menu.style.display = 'none'; nav.style.display = 'none';
+      try { var url = await htmlToImage.toPng(slides[currentSlide], {quality:1, pixelRatio:2}); var a = document.createElement('a'); a.href = url; a.download = 'slide-' + (currentSlide+1) + '.png'; a.click(); } catch(e) { console.error(e); }
+      menu.style.display = ''; nav.style.display = '';
+    }
+  </script>
+</body>
+</html>
